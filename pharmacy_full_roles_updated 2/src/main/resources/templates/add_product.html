@@ -1,0 +1,33 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <title>Добавить товар</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header>
+  <a href="/">Главная</a> | <a href="/menu">Каталог</a> | <a href="/cart/view">Корзина</a> | <a href="/add-product">Добавить товар</a>
+  <span sec:authorize="isAuthenticated()"> | Привет, <b sec:authentication="name"></b></span>
+  <a sec:authorize="isAnonymous()" href="/login">Войти</a>
+</header>
+
+<div sec:authorize="hasRole('ADMIN')">
+  <h1>Добавить товар в каталог</h1>
+  <form th:action="@{/add-product}" method="post" th:object="${medicine}">
+    <label>Название: <input type="text" th:field="*{name}" required/></label><br/>
+    <label>Описание: <textarea th:field="*{description}" required></textarea></label><br/>
+    <label>Цена: <input type="number" step="0.01" th:field="*{price}" required/></label><br/>
+    <label>Категория: <input type="text" th:field="*{category}"/></label><br/>
+    <button type="submit">Добавить</button>
+  </form>
+</div>
+
+<div sec:authorize="!hasRole('ADMIN')">
+  <h1>Вам сюда нельзя</h1>
+  <p>Эта страница доступна только администраторам.</p>
+  <a href="/" class="btn">На главную</a>
+</div>
+
+</body>
+</html>

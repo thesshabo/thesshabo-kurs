@@ -1,0 +1,19 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><title>Каталог</title><link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<header><a href="/">Главная</a> | <a href="/menu">Каталог</a> | <a href="/cart/view">Корзина</a> | <a href="/add-product">Добавить товар</a></header>
+<h1>Каталог</h1>
+<ul>
+  <li th:each="m : ${medicines}">
+    <b th:text="${m.name}"></b> — <span th:text="${m.price}"></span> ₽
+    <div th:text="${m.description}"></div>
+    <form th:action="@{/cart/add}" method="post">
+      <input type="hidden" name="id" th:value="${m.id}"/>
+      <input type="number" name="qty" value="1" min="1"/>
+      <button type="submit">Добавить</button>
+    </form>
+  </li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Simple modern styling */
+*{box-sizing:border-box}
+body{font-family:Inter, Arial, sans-serif;margin:0;background:#f5f7fb;color:#222}
+header{background:linear-gradient(90deg,#1e90ff,#7ec8ff);padding:12px 20px;color:white}
+header a{color:white;text-decoration:none;margin-right:12px;font-weight:600}
+.container{max-width:1000px;margin:24px auto;padding:16px;background:white;border-radius:12px;box-shadow:0 6px 18px rgba(15,15,15,0.08)}
+h1{margin-top:0}
+ul{list-style:none;padding:0}
+li{padding:12px;border-bottom:1px solid #eee}
+.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:#1e90ff;color:white;text-decoration:none}
+form input, form textarea{width:100%;padding:8px;margin:6px 0;border:1px solid #ddd;border-radius:6px}
+form button{padding:8px 14px;border-radius:8px;background:#28a745;color:white;border:none}

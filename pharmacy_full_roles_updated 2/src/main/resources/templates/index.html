@@ -1,0 +1,23 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="utf-8"><title>Аптека - Главная</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<header>
+  <a href="/">Главная</a> | <a href="/menu">Каталог</a> | <a href="/cart/view">Корзина</a> | <a href="/add-product">Добавить товар</a>
+  <span sec:authorize="isAuthenticated()"> | Привет, <b sec:authentication="name"></b></span>
+  <a sec:authorize="isAnonymous()" href="/login">Войти</a>
+</header>
+<h1>Добро пожаловать в нашу аптеку</h1>
+<h2>Популярные товары</h2>
+<div th:each="m : ${medicines}">
+  <p><b th:text="${m.name}"></b> — <span th:text="${m.price}"></span> ₽
+    <form th:action="@{/cart/add}" method="post" style="display:inline">
+      <input type="hidden" name="id" th:value="${m.id}"/>
+      <input type="number" name="qty" value="1" min="1" style="width:50px"/>
+      <button type="submit">Добавить в корзину</button>
+    </form>
+  </p>
+</div>
+</body>
+</html>

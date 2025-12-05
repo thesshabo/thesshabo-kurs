@@ -1,0 +1,55 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Корзина</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<header>
+  <a href="/">Главная</a> |
+  <a href="/menu">Каталог</a> |
+  <a href="/cart/view">Корзина</a>
+</header>
+
+<div class="container">
+  <h1>Корзина</h1>
+
+  <table style="width:100%;border-collapse:collapse">
+    <tr style="background:#eef7ff">
+      <th style="padding:8px;border-bottom:1px solid #ddd">Название</th>
+      <th style="padding:8px;border-bottom:1px solid #ddd">Цена</th>
+      <th style="padding:8px;border-bottom:1px solid #ddd">Кол-во</th>
+      <th style="padding:8px;border-bottom:1px solid #ddd">Сумма</th>
+      <th style="padding:8px;border-bottom:1px solid #ddd">Действие</th>
+    </tr>
+
+    <tr th:each="it : ${items}">
+      <td style="padding:8px;border-bottom:1px solid #eee" th:text="${it.medicine.name}"></td>
+      <td style="padding:8px;border-bottom:1px solid #eee" th:text="${it.medicine.price}"></td>
+      <td style="padding:8px;border-bottom:1px solid #eee" th:text="${it.quantity}"></td>
+      <td style="padding:8px;border-bottom:1px solid #eee" th:text="${it.quantity * it.medicine.price}"></td>
+      <td style="padding:8px;border-bottom:1px solid #eee">
+        <form th:action="@{/cart/remove}" method="post">
+          <input type="hidden" name="id" th:value="${it.medicine.id}"/>
+          <button class="btn" style="background:#dc3545" type="submit">Удалить</button>
+        </form>
+      </td>
+    </tr>
+  </table>
+
+  <h2 style="margin-top:20px">Итого: <span th:text="${total}"></span> ₽</h2>
+
+  <h3>Оформление заказа</h3>
+
+  <form th:action="@{/cart/checkout}" method="post">
+    <label>Адрес доставки:</label>
+    <input type="text" name="address" required/>
+
+    <button class="btn" style="margin-top:10px;background:#28a745">Оформить заказ</button>
+  </form>
+</div>
+
+</body>
+</html>
